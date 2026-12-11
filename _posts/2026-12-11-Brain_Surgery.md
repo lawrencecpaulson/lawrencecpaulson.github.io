@@ -114,8 +114,9 @@ and the size of the formulas, HOU had to generate 32,771 unifiers until it found
 Unpatched, Isabelle copes with this in a second or two (I am so proud of this), 
 but the overheads of the patched version made it take more than a minute. 
 
-I knew you could get multiple unifiers, but I never imagined a real world case could generate so many. 
-There is a simple patch to the treatment of calculations that prevents this. 
+I knew you could get multiple unifiers, 
+but I never imagined that a real world case could generate so many. 
+A simple patch to the code for calculations will prevent this. 
 
 ### A few last thoughts
 
@@ -130,6 +131,5 @@ If you really want a small kernel, go for HOL Light.
 can have the same bug. More importantly, proof objects are useless if your very calculus is inconsistent. 
 And exactly those are the biggest, toughest, soundest questions. 
 
-* *All proof assistants are based on Curry-Howard*. 
+* *All proof assistants are based on Curry–Howard*. 
 Like hell they are, though it's easy to pretend that the exceptions don't exist. 
-
