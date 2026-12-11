@@ -4,7 +4,7 @@ title: On conducting brain surgery
 tags: [general, isabelle, LCF]
 ---
 When I posted about the recent [resolution of the Collatz conjecture]({% post_url 2026-07-30-Collatz %}) in Lean, confirmed by bugs in two Lean kernels, I was careful not to gloat. 
-People had already found [soundness bugs]({% 2026-01-15-Broken_proofs %}) in Isabelle, 
+People had already found [soundness bugs]({% post_url 2026-01-15-Broken_proofs %}) in Isabelle, 
 and there would surely be more. 
 But due to our low public profile compared with Lean's, no one came after us. 
 The call came from inside the house!
@@ -17,8 +17,9 @@ contained bugs. I have to commend Fabian for his wisdom and Kevin for his faith:
 this is seriously fiendish code, but battle‑tested for decades. 
 
 Let's be clear what this code is for. As I have pointed out earlier, proof assistants like Isabelle
-and HOL Light – those not based on dependent type theory – can have a much smalller kernel.
-Advanced definitional principles like recursive functions and nested inductive relations 
+and HOL Light – those **not** based on dependent type theory – can have a much smalller kernel.
+Advanced definitional principles like recursive functions (perhaps partial, with pattern matching, etc.) 
+and nested inductive relations 
 can be *derived*, not postulated, from plain higher-order logic.
 No need to add thousands of lines of problematical code to the kernel. 
 But Isabelle does have a sophisticated notion of proof: 
@@ -26,8 +27,8 @@ a syntactic framework based on the typed λ-calculus and
 inference rules that have unification at the heart. 
 That combination requires [higher-order unification](https://en.wikipedia.org/wiki/Unification_(computer_science)), 
 an intricate syntactic procedure devised by Gérard Huet. 
-I have [already written]({% 2022-07-13-Isabelle_influences %}) 
-how I rushed through an implementation of this in three days to be ready for a visit by Gérard. 
+I have [already written]({% post_url 2022-07-13-Isabelle_influences %}) 
+how I rushed through an implementation in three days to be ready for a visit by Gérard. 
 So I can blame one of the soundness bugs on him. Yes, it is probably 40 years old. 
 
 Fabian and Kevin found a variety of anomalies using GPT-6-Astra and Claude Opus 5.5
@@ -55,7 +56,7 @@ But I had coded a high-performance version – more on this later! –
 that did apparently admit cycles. In rare cases and never in any user's proof. 
 
 * *Use of a "non-canonical" inference rule*. 
-Isabelle's [logical framework]({% 2022-07-13-Isabelle_influences %})
+Isabelle's [logical framework]({% post_url 2022-07-13-Isabelle_influences %})
 comes with its own universal quantifier and implication symbol for expressing inference rules. 
 Rules are always written and stored in prenex form, i.e., with all the quantifiers at the front. 
 However, nothing prevents a bad person from creating a rule not in prenex form. 
@@ -64,13 +65,13 @@ However, nothing prevents a bad person from creating a rule not in prenex form.
 Recall that unification is the task of finding a common instance of two terms. 
 In the first-order case, if a unifier exists, it is unique up to variable renaming. 
 But in the presence of function variables, it becomes unconstrained and there can be many unifiers. 
-Flex-flex pairs are leftovers: Huet's procedure defers this too-unconstrained problem for another time.
-They hang around and become constraints on future unifications. 
+Flex-flex pairs are leftovers: Huet's procedure accumulates excessively unconstrained problems for later,
+becoming constraints on future unifications. 
 Inference rules don't normally contain flex-flex pairs, but nothing stops a bad person from creating one. 
 
 The last two issues are caused by bugs in a small chunk of code whose purpose purely cosmetic:
-to present the user with nice variable names, generated from the variable names 
-in the user's subgoal, rather than being called `x`, `xa`, etc.
+to present the user with nice variable names, generated from the user's own variable names, 
+instead of `x`, `xa`, etc.
 But if you are renaming variables, you have to do it consistently. 
 The existing code was actually correct for canonical inference rules, 
 but not for the two deviant cases mentioned above. 
@@ -79,7 +80,8 @@ The patches for the [non-canonical case](https://github.com/dtraytel/hopat/blob/
 the [flex-flex case](https://github.com/dtraytel/hopat/blob/main/patches/07-thm-rename-flexflex.patch) are both trivial.[^1]
 That for the [cyclic environment issue](https://github.com/dtraytel/hopat/blob/main/patches/04-unify-cyclic.patch) is more complicated. 
 It partially reverts my aggressive implementation of HOU to Huet's layer‑by‑layer approach. 
-[^1]: Thanks to XU Qiyuan for circulating these on the mailing list. 
+
+[^1]: Thanks to XU Qiyuan for circulating these patches on the mailing list. 
 
 Some of the other patches concern completeness issues, again in obscure cases. 
 The most important of these could occasionally lead to a type error, 
@@ -92,7 +94,7 @@ They have been sitting there unnoticed for nearly 40 years.
 
 ### Could we remove HOU from the kernel? 
 
-In view of the complexity of higher-order unification, the question arises as to whether it is really needed. 
+In view of the complexity of higher-order unification, the question arises, do we need it? 
 Most low-level proof steps are essentially first-order unification 
 with a minimal treatment of bound variables, not the full-blown synthesis of function bodies. 
 Simon Wimmer kindly put together a proposal to do this. 
@@ -101,7 +103,7 @@ with a hook into the kernel for supplying an untrusted unifier.
 Those unifiers, of course, would come from the higher-order unification procedure, 
 and would be checked inside the kernel. 
 
-The drawback of doing this is that the checking adds overheads: it was hoped, not too often.
+Unfortunately, the checking adds overheads: it was hoped, not too often.
 Moreover it seems unnecessary following Traytel's verification of this code. 
 I ran a few experiments using this patch. Mostly it seemed fine, until I reached 
 the AFP entry [Hermite](https://isa-afp.org/entries/Hermite.html).
@@ -129,5 +131,5 @@ can have the same bug. More importantly, proof objects are useless if your very 
 And exactly those are the biggest, toughest, soundest questions. 
 
 * *All proof assistants are based on Curry-Howard*. 
-Like hell they are, though it's easy to pretend the exceptions don't exist. 
+Like hell they are, though it's easy to pretend that the exceptions don't exist. 
 
