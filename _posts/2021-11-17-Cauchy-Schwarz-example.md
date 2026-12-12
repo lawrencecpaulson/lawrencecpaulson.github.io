@@ -9,7 +9,9 @@ The [Cauchy–Schwarz inequality](https://en.wikipedia.org/wiki/Cauchy–Schwarz
 
 ### A successful search
 
-During discussions with colleagues, the question came up: is Cauchy–Schwarz available in the Isabelle/HOL libraries? I got a quick answer, thanks to the [SErAPIS search engine](https://behemoth.cl.cam.ac.uk/search/index.php?cat=1). I typed the phrase into the "concept" box and immediately got several close hits. (It helps that the theorem names actually match!)
+During discussions with colleagues, the question came up: is Cauchy–Schwarz available in the Isabelle/HOL libraries? I got a quick answer, thanks to the SErAPIS search engine. I typed the phrase into the "concept" box and immediately got several close hits. (It helps that the theorem names actually match!)[^1]
+
+[^1:] Now, simply ask your favourite LLM.
 
 <pre class="source">
 <span class="keyword1"><span class="command">lemma</span></span> Cauchy_Schwarz_ineq<span class="main">:</span>

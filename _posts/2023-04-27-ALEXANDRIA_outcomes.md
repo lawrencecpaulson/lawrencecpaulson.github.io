@@ -116,7 +116,7 @@ new proofs.
 In May 2019 we acquired a new postdoc, [Yiannos Stathopoulos](https://www.cl.cam.ac.uk/~yas23/),
 who came with the perfect background to tackle these objectives.
 After much labour, he and Angeliki produced the 
-[SErAPIS search engine](https://behemoth.cl.cam.ac.uk/search/), which searches
+*SErAPIS search engine*, which searches
 both the pre-installed Isabelle libraries and the AFP, 
 offering a [great many search strategies](https://www.researchgate.net/publication/341655872_SErAPIS_A_Concept-Oriented_Search_Engine_for_the_Isabelle_Libraries_Based_on_Natural_Language) 
 based on anything from simple keywords

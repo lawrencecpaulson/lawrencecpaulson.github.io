@@ -97,11 +97,13 @@ Writing the proposal in 2016, I had no idea how such things could be done.
 I was lucky to attract people who were prepared to apply their specialised knowledge.
 That's how we got
 
-- the [SErAPIS search engine](https://behemoth.cl.cam.ac.uk/search/), a one-of-a-kind tool to search the libraries even on the basis of abstract mathematical concepts
+- the SErAPIS search engine, a one-of-a-kind tool to search the libraries even on the basis of abstract mathematical concepts
 - a tremendous amount of infrastructure to analyse the Isabelle libraries and extract information
 - a string of advanced papers on proof synthesis, auto-formalisation, an Isabelle parallel corpus and more
 
-These projects are still at the research stage, but show great promise!
+These projects are still at the research stage, but show great promise![^1]
+
+[^1]: *[Note added December 2026]*: now all obsolete due to LLMs
 
 ### Spreading the word
 
