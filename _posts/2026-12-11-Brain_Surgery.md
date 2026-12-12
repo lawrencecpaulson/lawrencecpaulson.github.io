@@ -1,7 +1,7 @@
 ---
 layout: post
 title: On conducting brain surgery
-tags: [general, isabelle, LCF]
+tags: [general, Isabelle, LCF]
 ---
 When I posted about the recent [resolution of the Collatz conjecture]({% post_url 2026-07-30-Collatz %}) in Lean, confirmed by bugs in two Lean kernels, I was careful not to gloat. 
 People had already found [soundness bugs]({% post_url 2026-01-15-Broken_proofs %}) in Isabelle, 
