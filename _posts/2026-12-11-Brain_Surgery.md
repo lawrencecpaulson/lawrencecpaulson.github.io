@@ -128,13 +128,15 @@ I knew you could get multiple unifiers,
 but I never imagined that a real world case could generate so many. 
 A simple patch to the code for calculations will prevent this. 
 
-### A few last thoughts
+### Crushing some myths
 
 Discussions with various people over the past couple of weeks have revealed some common misunderstandings 
 that must be crushed. 
 
-* *All proof assistants have a small kernel*. Some have no kernel. Lean and Rocq have large kernels.
-Isabelle's is not small, but it does not contain a mountain of recursion principles. 
+* *All proof assistants have a small kernel*. Some (ACL2, PVS) have no kernel. 
+Lean and Rocq have large kernels.
+Isabelle's is not small, but at least it does not contain 
+a mountain of recursion principles. Or even arithmetic.
 If you really want a small kernel, go for HOL Light. 
 
 * *Proof objects guarantee soundness*. We have already seen that different proof object checkers 
@@ -142,9 +144,10 @@ can have the same bug. More importantly, proof objects are useless if your very 
 And exactly those are the biggest, toughest, soundest questions. 
 
 * *All proof assistants are based on Curry–Howard*. 
-Like hell they are, though it's easy to pretend that the exceptions don't exist. 
+Like hell they are. Though it's easy to pretend that beyond Lean, Rocq and Agda
+there's nothing. 
 
 ### Notes
 
-Corrected the chronology, 2026-12-13. 
+Corrected the chronology, 2026-12-13. Tweaks, 2026-12-16.
 
