@@ -41,9 +41,6 @@ theme: jekyll-theme-cayman
 markdown: kramdown
 plugins:
   - jekyll-feed
-title: Machine Logic
-description: Logic and formalised mathematics on the computer
-author: Lawrence C Paulson
   
 show_excerpts: true
 html:
