@@ -40,7 +40,8 @@ Here's Kevin:
 
 [^1]: `thm.ML` is the module that exports the type `thm` and its inference rules, and thus is the kernel boundary.
 
-Coincidentally, Mohammad Abdulaziz had been running a project to detect
+Coincidentally, Mohammad Abdulaziz 
+had been [running a project](https://arxiv.org/abs/2612.26284) to detect
 faults throughout Isabelle via fuzzing. 
 Like Kevin, he had thought it unlikely that bugs could still lurk 
 in such old code. 
